@@ -7,11 +7,14 @@ after(() => {
 });
 import assert from "node:assert/strict";
 
-let POST: (req: Request) => Promise<Response>;
+let POST: any
 let db: any;
 let streamVideo: any;
 
 before(async () => {
+  const path = require.resolve("server-only");
+  require.cache[path] = { id: path, filename: path, loaded: true, exports: {} } as any;
+  
   // fake env values, set before the real modules load
   process.env.DATABASE_URL = "postgresql://u:p@localhost/db";
   process.env.NEXT_PUBLIC_STREAM_VIDEO_API_KEY = "key";
